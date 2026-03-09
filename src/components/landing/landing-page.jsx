@@ -1,6 +1,19 @@
 import './landing-page.css'
+import { useState } from 'react';
+import Products from '../products/products.jsx';
 
 const Landing = () => {
+    const [ShowProducts, setShowProducts] = useState(false);
+
+    const getStarted = () => {
+        if (ShowProducts) {
+            setShowProducts(false);
+        }
+        else {
+            setShowProducts(true);
+        }
+    }
+
     return (
         <>
             <article className='landing-page'>
@@ -9,7 +22,7 @@ const Landing = () => {
                         <h1>Welcome to Paradise Nursery</h1>
                         <div className='line'></div>
                         <h2>Where Green Meets Scenery</h2>
-                        <button>Get Started</button>
+                        <button onClick={() => getStarted()}>Get Started</button>
                     </section>
                     <section className='landing-right'>
                         <h2>
@@ -24,6 +37,9 @@ const Landing = () => {
                     </section>
                 </section>
             </article>
+            <div className={`products ${ShowProducts ? 'visible' : ''}`}>
+                <Products />
+            </div>
         </>
     )
 }

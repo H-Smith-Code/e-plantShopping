@@ -1,0 +1,10 @@
+.product-page{
+    min-height: 100vh;
+    width: 100vw;
+    background-color: lightcyan;
+}
+
+.product-page header{
+    background-color: mediumspringgreen;
+    height: 100px;
+}
