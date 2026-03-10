@@ -1,12 +1,25 @@
 .product-page{
     min-height: 100vh;
     width: 100vw;
-    background-color: lightcyan;
+    background-color: rgba(224, 255, 255, 1);
+    padding-bottom: 200px;
 }
 
 .product-page header{
     background-color: mediumspringgreen;
     height: 100px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    justify-items: center;
+    align-items: center;
+}
+
+.product-page h2{
+    font-weight: bold;
+}
+
+.product-page h3{
+    font-style: italic;
 }
 
 .display-section {
@@ -15,6 +28,9 @@
 
 .plant-categories h1{
     text-align: center;
+    margin: 100px 400px;
+    background-color: paleturquoise;
+    padding: 20px 80px;
 }
 
 .plants-box{
@@ -25,16 +41,36 @@
     gap: 50px;
 }
 
-.plants-box > *{
+.plant-box{
     display: grid;
     justify-items: center;
-    gap: 20px;
+    gap: 10px;
+    background-color: paleturquoise;
+    box-shadow: 0px 0px 15px 1px grey;
+    transition: transform 1s ease-in;
+}
+
+.plant-box:hover{
+    transform: scale(0.95);
 }
 
 .plant-box img{
     height: 300px;
     width: 300px;
 }
+
+.plant-box button{
+    padding: 10px;
+    font-weight: bold;
+    margin: 20px;
+}
+
+/* .plant-box{
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 10px;
+} */
 
 .plant-box p{
     width: 200px;
@@ -45,4 +81,17 @@
 {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
+}
+
+.cart{
+    height: auto;
+    width: 100vh;
+    position: absolute;
+    top: -1000%;
+    z-index: 2;
+}
+
+.cart.visible{
+    top: 100px;
+    left: 10%;
 }

@@ -1,22 +1,39 @@
 import './products.css'
 import { useDispatch, useSelector } from 'react-redux'
+import { addToCart } from '../slice/productSlice.jsx'
+import Cart from '../cart/cart.jsx'
+import { useState } from 'react'
 
 const Products = () => {
 
+    const dispatch = useDispatch();
     const getPlants = useSelector(state => state.products.plants);
+    const cart = useSelector(state => state.products.cart);
+
+    const [ShowCart, setShowCart] = useState(false)
+
+    const goToCart = () => {
+        if(ShowCart) {
+            setShowCart(false)
+        }
+        else{
+            setShowCart(true)
+        }
+    }
 
     return (
         <>
             <article className='product-page'>
                 <header>
                     <div>
-
+                        <h2>Welcome to Paradise Nursery</h2>
+                        <h3>Where Green Meets Scenery</h3>
                     </div>
                     <div>
-
+                        <h1>Browse Our Catelogue</h1>
                     </div>
                     <div>
-                        <img src=''/>
+                        <h1 onClick={() => goToCart()}>🛒<span></span></h1>
                     </div>
                 </header>
                 <section classname='display-section'>
@@ -27,16 +44,16 @@ const Products = () => {
                                     <h1>{element.category}</h1>
                                     <div className='plants-box'>
                                     {element.plants.map((plant) => (
-                                        <div className='plant-box'>
+                                        <div className='plant-box' key={plant.id}>
                                             <img src={plant.image}/>
                                             <h2>{plant.name}</h2>
                                             <p>{plant.description}</p>
-                                            <h2>{plant.price}</h2>
-                                            <div className='plant-btns'>
-                                                <button className='add-btn'>+</button>
-                                                <h2>AMT</h2>
-                                                <button className='sub-btn'></button>
-                                            </div>
+                                            <p>Price: {plant.cost}</p>
+                                            <button
+                                            className={`add-btn ${cart.some(item => item.id === plant.id) ? 'disabled' : ''}`}
+                                            onClick={() => dispatch(addToCart(plant))}
+                                            disabled={cart.some(item => item.id === plant.id)} // Disable if already in cart
+                                            >Add to cart</button>
                                         </div>
                                     ))}
                                     </div>
@@ -46,6 +63,9 @@ const Products = () => {
                     
                 </section>
             </article>
+            <div className={`cart ${ShowCart ? 'visible' : ''}`}>
+                <Cart />
+            </div>
         </>
     )
 }
