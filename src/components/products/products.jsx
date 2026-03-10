@@ -29,9 +29,14 @@ const Products = () => {
                                     {element.plants.map((plant) => (
                                         <div className='plant-box'>
                                             <img src={plant.image}/>
-                                            <h3>{plant.name}</h3>
+                                            <h2>{plant.name}</h2>
                                             <p>{plant.description}</p>
-                                            <h3>{plant.price}</h3>
+                                            <h2>{plant.price}</h2>
+                                            <div className='plant-btns'>
+                                                <button className='add-btn'>+</button>
+                                                <h2>AMT</h2>
+                                                <button className='sub-btn'></button>
+                                            </div>
                                         </div>
                                     ))}
                                     </div>

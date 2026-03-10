@@ -9,14 +9,40 @@
     height: 100px;
 }
 
+.display-section {
+    padding: 100px;
+}
+
+.plant-categories h1{
+    text-align: center;
+}
+
 .plants-box{
     display: grid;
     grid-template-columns: auto auto auto;
     justify-content: center;
     align-content: center;
+    gap: 50px;
+}
+
+.plants-box > *{
+    display: grid;
+    justify-items: center;
+    gap: 20px;
 }
 
 .plant-box img{
-    height: 200px;
+    height: 300px;
+    width: 300px;
+}
+
+.plant-box p{
     width: 200px;
+    text-align: center;
+}
+
+.plant-btns
+{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
 }
