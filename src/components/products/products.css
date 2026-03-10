@@ -8,3 +8,15 @@
     background-color: mediumspringgreen;
     height: 100px;
 }
+
+.plants-box{
+    display: grid;
+    grid-template-columns: auto auto auto;
+    justify-content: center;
+    align-content: center;
+}
+
+.plant-box img{
+    height: 200px;
+    width: 200px;
+}
