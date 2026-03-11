@@ -1,6 +1,6 @@
 import './products.css'
 import { useDispatch, useSelector } from 'react-redux'
-import { addToCart } from '../slice/productSlice.jsx'
+import { addToCart, calcTotal, cartQuantity } from '../slice/productSlice.jsx'
 import Cart from '../cart/cart.jsx'
 import { useState } from 'react'
 
@@ -9,6 +9,7 @@ const Products = () => {
     const dispatch = useDispatch();
     const getPlants = useSelector(state => state.products.plants);
     const cart = useSelector(state => state.products.cart);
+    const cartNumber = useSelector(state => state.products.quantity);
 
     const [ShowCart, setShowCart] = useState(false)
 
@@ -33,7 +34,7 @@ const Products = () => {
                         <h1>Browse Our Catelogue</h1>
                     </div>
                     <div>
-                        <h1 onClick={() => goToCart()}>🛒<span></span></h1>
+                        <h1 onClick={() => goToCart()}>🛒<span>{cartNumber}</span></h1>
                     </div>
                 </header>
                 <section classname='display-section'>
@@ -51,7 +52,11 @@ const Products = () => {
                                             <p>Price: {plant.cost}</p>
                                             <button
                                             className={`add-btn ${cart.some(item => item.id === plant.id) ? 'disabled' : ''}`}
-                                            onClick={() => dispatch(addToCart(plant))}
+                                            onClick={() => {
+                                                dispatch(addToCart(plant))
+                                                dispatch(calcTotal())
+                                                dispatch(cartQuantity())
+                                            }}
                                             disabled={cart.some(item => item.id === plant.id)} // Disable if already in cart
                                             >Add to cart</button>
                                         </div>

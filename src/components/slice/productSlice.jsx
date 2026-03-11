@@ -4,7 +4,8 @@ import plantsArray from '../../data/plant_data.js'
 const initialState = {
     plants: plantsArray,
     cart: [],
-    total: ''
+    total: 0,
+    quantity: 0
 }
 
 const ProdSlice = createSlice ({
@@ -33,6 +34,17 @@ const ProdSlice = createSlice ({
             if (item && item.quantity > 1) {
                 item.quantity -= 1;
             }
+        },
+
+        calcTotal(state) {
+            state.total = state.cart.reduce((sum, element) => 
+                sum + (Number(element.cost.slice(1)) * element.quantity), 0
+            )
+        },
+
+        cartQuantity(state) {
+            state.quantity = state.cart.reduce((sum, item) => sum + item.quantity, 0
+            )
         }
     }
 });
@@ -42,7 +54,9 @@ export const {
     addToCart,
     removeFromCart,
     increaseQuantity,
-    decreaseQuantity
+    decreaseQuantity,
+    calcTotal,
+    cartQuantity
 } = ProdSlice.actions;
 
 export default ProdSlice.reducer;
