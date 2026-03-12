@@ -5,7 +5,9 @@ const initialState = {
     plants: plantsArray,
     cart: [],
     total: 0,
-    quantity: 0
+    quantity: 0,
+    prodReveal: false,
+    cartReveal: false
 }
 
 const ProdSlice = createSlice ({
@@ -13,7 +15,7 @@ const ProdSlice = createSlice ({
     initialState,
     reducers: {
         clearItems(state) {
-            state.cart = []
+            state.cart = [];
         },
 
         addToCart(state, action) {
@@ -45,6 +47,26 @@ const ProdSlice = createSlice ({
         cartQuantity(state) {
             state.quantity = state.cart.reduce((sum, item) => sum + item.quantity, 0
             )
+        },
+
+        openProds(state) {
+            state.prodReveal = true;
+        },
+
+        closeProds(state) {
+            state.prodReveal = false;
+        },
+
+        openCart(state) {
+            state.cartReveal = true;
+        },
+
+        closeCart(state) {
+            state.cartReveal = false;
+        },
+
+        openCheckOut(state) {
+            alert('Coming Soon!')
         }
     }
 });
@@ -56,7 +78,13 @@ export const {
     increaseQuantity,
     decreaseQuantity,
     calcTotal,
-    cartQuantity
+    cartQuantity,
+    openProds,
+    closeProds,
+    openCart,
+    closeCart,
+    openCheckOut,
+    closeCheckOut
 } = ProdSlice.actions;
 
 export default ProdSlice.reducer;

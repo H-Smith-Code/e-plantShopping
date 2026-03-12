@@ -1,8 +1,8 @@
 import './products.css'
 import { useDispatch, useSelector } from 'react-redux'
-import { addToCart, calcTotal, cartQuantity } from '../slice/productSlice.jsx'
+import { addToCart, calcTotal, cartQuantity, closeProds, openCart } from '../slice/productSlice.jsx'
+import cartImage from '../../images/icons8-cart-50.png'
 import Cart from '../cart/cart.jsx'
-import { useState } from 'react'
 
 const Products = () => {
 
@@ -10,31 +10,24 @@ const Products = () => {
     const getPlants = useSelector(state => state.products.plants);
     const cart = useSelector(state => state.products.cart);
     const cartNumber = useSelector(state => state.products.quantity);
-
-    const [ShowCart, setShowCart] = useState(false)
-
-    const goToCart = () => {
-        if(ShowCart) {
-            setShowCart(false)
-        }
-        else{
-            setShowCart(true)
-        }
-    }
+    const showCart = useSelector(state => state.products.cartReveal);
 
     return (
         <>
             <article className='product-page'>
                 <header>
-                    <div>
+                    <div onClick={() => dispatch(closeProds())}>
                         <h2>Welcome to Paradise Nursery</h2>
                         <h3>Where Green Meets Scenery</h3>
                     </div>
                     <div>
-                        <h1>Browse Our Catelogue</h1>
+                        <h1>{showCart ? 'Cart' : 'Browse Our Catalogue'}</h1>
                     </div>
                     <div>
-                        <h1 onClick={() => goToCart()}>🛒<span>{cartNumber}</span></h1>
+                        <h1 onClick={() => dispatch(openCart())}>
+                            <img src={cartImage}/>
+                            <span> {cartNumber}</span>
+                        </h1>
                     </div>
                 </header>
                 <section classname='display-section'>
@@ -68,7 +61,7 @@ const Products = () => {
                     
                 </section>
             </article>
-            <div className={`cart ${ShowCart ? 'visible' : ''}`}>
+            <div className={`cart ${showCart ? 'visible' : ''}`}>
                 <Cart />
             </div>
         </>

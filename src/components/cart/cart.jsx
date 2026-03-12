@@ -1,6 +1,6 @@
 import { useSelector, useDispatch } from 'react-redux'
 import './cart.css'
-import { removeFromCart, increaseQuantity, decreaseQuantity, calcTotal, cartQuantity } from '../slice/productSlice'
+import { removeFromCart, increaseQuantity, decreaseQuantity, calcTotal, cartQuantity, closeCart, closeProds, openCheckOut, clearItems } from '../slice/productSlice'
 
 const Cart = () => {
     const dispatch = useDispatch();
@@ -13,11 +13,11 @@ const Cart = () => {
         <>
             <article className='cart-page'>
                 <div className='cart-box'>
-                    <h1>Total: {total} </h1>
+                    <h1>Total: ${total}</h1>
 
                     {
                         cartList.map((plant) => (
-                        <div className='plant-box' key={plant.id}>
+                        <div className='cart-item' key={plant.id}>
                             <img src={plant.image}/>
                             <h2>{plant.name}</h2>
                             <p>{plant.description}</p>
@@ -36,7 +36,7 @@ const Cart = () => {
                                 className='dec-btn'
                                 onClick={() => {
                                     dispatch(decreaseQuantity(plant.id))
-                                    dispatch(calcTotal(plant))
+                                    dispatch(calcTotal())
                                     dispatch(cartQuantity())
                                 }}
                                 >-</button>
@@ -44,7 +44,7 @@ const Cart = () => {
                                 className='remove-btn'
                                 onClick={() => {
                                     dispatch(removeFromCart(plant))
-                                    dispatch(calcTotal(plant))
+                                    dispatch(calcTotal())
                                     dispatch(cartQuantity())
                                 }}
                                 >Remove</button>
@@ -53,7 +53,15 @@ const Cart = () => {
                         ))
                     }
 
-                    <button>Continue Shopping</button>
+                    <button className='cont-btn' onClick={() => dispatch(closeCart())}>Continue Shopping</button>
+
+                    <button className='cont-btn' onClick={() => {
+                        dispatch(clearItems())
+                        dispatch(calcTotal())
+                        dispatch(cartQuantity())
+                        }}>Clear Cart</button>
+
+                    <button className='cont-btn' onClick={() => dispatch(openCheckOut())}>Checkout</button>
 
                 </div>
             </article>

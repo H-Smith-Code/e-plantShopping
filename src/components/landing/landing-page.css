@@ -50,14 +50,18 @@
     width: 100px;
 }
 
-.products{
+.products-reveal{
     height: auto;
     width: auto;
     position: absolute;
-    top: -1000%;
+    transform: scale(0);
+    transition: transform 0.3s ease;
+    transform-origin: top; /* controls where it shrinks from */
     z-index: 2;
 }
 
-.products.visible{
+.products-reveal.visible{
+    transform: scale(1);
     top: 0;
+    left: 0;
 }
